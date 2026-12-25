@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tires: güncelleme uygulamadan gelir (updatePeriodMillis=0). -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/tw_tires_description"
+    android:initialLayout="@layout/tw_widget_tires"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:previewImage="@drawable/tw_car_top"
+    android:previewLayout="@layout/tw_preview_tires_layout"
+    android:resizeMode="none"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen"/>

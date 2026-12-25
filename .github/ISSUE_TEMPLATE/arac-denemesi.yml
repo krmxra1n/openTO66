@@ -1,0 +1,57 @@
+name: Araç denemesi
+description: Bir özelliği gerçek araçta denediniz. Çalışsa da çalışmasa da bildirin.
+labels: ["araç denemesi"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Denemeyi yalnızca kendi aracınızda, araç park halindeyken ve fiziksel anahtar yanınızdayken yapın. Şasi numarası, plaka, konum veya API dosyasından bilgi eklemeyin.
+  - type: dropdown
+    id: ozellik
+    attributes:
+      label: Neyi denediniz?
+      multiple: true
+      options:
+        - Telefondan Bluetooth ile kilit
+        - Telefondan Bluetooth ile bagaj
+        - Telefondan Bluetooth ile çalıştırma
+        - İnternetsiz dijital anahtar
+        - Kendiliğinden bağlanma
+        - Anahtarın kendiliğinden yenilenmesi
+        - Apple Watch
+        - Wear OS saat
+        - Klima
+        - Araca rota gönderme
+        - Widget veya bildirim
+        - Başka bir şey (notlara yazın)
+    validations:
+      required: true
+  - type: dropdown
+    id: sonuc
+    attributes:
+      label: Sonuç
+      options:
+        - Çalıştı
+        - Bazen çalıştı
+        - Çalışmadı
+    validations:
+      required: true
+  - type: input
+    id: cihaz
+    attributes:
+      label: Telefon veya saat, işletim sistemi sürümü
+      placeholder: "Örnek: telefonun modeli, Android 16"
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Derlediğiniz commit
+      description: "`git rev-parse --short HEAD` komutunun çıktısı"
+    validations:
+      required: true
+  - type: textarea
+    id: notlar
+    attributes:
+      label: Notlar
+      description: Kaç kez denediniz, ne kadar sürdü, ekranda ne yazdı?

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Üstten sade araç çizimi. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="96dp"
+    android:viewportWidth="48"
+    android:viewportHeight="96">
+    <path
+        android:fillColor="@color/tw_label3"
+        android:pathData="M11,30 L7,32 L7,35 L11,35 Z M37,30 L41,32 L41,35 L37,35 Z"/>
+    <path
+        android:fillColor="@color/tw_label2"
+        android:pathData="M6,17 L10,17 L10,31 L6,31 Z M38,17 L42,17 L42,31 L38,31 Z M6,65 L10,65 L10,79 L6,79 Z M38,65 L42,65 L42,79 L38,79 Z"/>
+    <path
+        android:fillColor="@color/tw_track"
+        android:pathData="M24,4 C33,4 38,9 38,20 L38,78 C38,88 33,92 24,92 C15,92 10,88 10,78 L10,20 C10,9 15,4 24,4 Z"/>
+    <path
+        android:pathData="M24,4 C33,4 38,9 38,20 L38,78 C38,88 33,92 24,92 C15,92 10,88 10,78 L10,20 C10,9 15,4 24,4 Z"
+        android:strokeColor="@color/tw_label3"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"/>
+    <path
+        android:fillColor="@color/tw_label3"
+        android:pathData="M14,30 Q24,25 34,30 L32,41 L16,41 Z M16,68 L32,68 L34,76 Q24,80 14,76 Z"/>
+</vector>

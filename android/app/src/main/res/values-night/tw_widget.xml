@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ana ekran widget'ları: koyu tema renkleri. -->
+<resources>
+    <color name="tw_bg_top">#0B111C</color>
+    <color name="tw_bg_bottom">#04060B</color>
+    <color name="tw_stroke">#1FFFFFFF</color>
+    <color name="tw_label">#FFFFFF</color>
+    <color name="tw_label2">#9EEBEBF5</color>
+    <color name="tw_label3">#52EBEBF5</color>
+    <color name="tw_track">#47767680</color>
+    <color name="tw_green">#30D158</color>
+    <color name="tw_orange">#FF9F0A</color>
+    <color name="tw_red">#FF453A</color>
+    <color name="tw_blue">#0A84FF</color>
+    <color name="tw_fill">#3D767680</color>
+</resources>

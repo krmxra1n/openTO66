@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lastik widget'ı (2x2). Yalnızca RemoteViews'ın desteklediği görünümler. -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tw_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/tw_widget_bg"
+    android:padding="10dp">
+
+    <LinearLayout
+        android:id="@+id/tw_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/tw_car_top"/>
+
+            <TextView
+                android:id="@+id/tw_tire_fl"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:text="—"
+                android:textColor="@color/tw_label"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_gravity="top|start"/>
+
+            <TextView
+                android:id="@+id/tw_tire_fr"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:text="—"
+                android:textColor="@color/tw_label"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_gravity="top|end"/>
+
+            <TextView
+                android:id="@+id/tw_tire_rl"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:text="—"
+                android:textColor="@color/tw_label"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_gravity="bottom|start"/>
+
+            <TextView
+                android:id="@+id/tw_tire_rr"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:text="—"
+                android:textColor="@color/tw_label"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_gravity="bottom|end"/>
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tw_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:text="@string/tw_open_app"
+            android:textColor="@color/tw_label2"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginTop="2dp"/>
+    </LinearLayout>
+</FrameLayout>

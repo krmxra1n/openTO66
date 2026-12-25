@@ -1,0 +1,35 @@
+name: Özellik önerisi
+description: Yeni bir özellik veya mevcut bir şeyin daha iyi çalışması.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: ihtiyac
+    attributes:
+      label: Neye ihtiyacınız var?
+      description: Çözümden önce sorunu anlatın. Ne yapmak istiyorsunuz, şu an neden yapamıyorsunuz?
+    validations:
+      required: true
+  - type: textarea
+    id: oneri
+    attributes:
+      label: Nasıl çalışmasını isterdiniz?
+    validations:
+      required: true
+  - type: dropdown
+    id: komut
+    attributes:
+      label: Araca yeni bir komut göndermeyi gerektiriyor mu?
+      options:
+        - "Hayır"
+        - "Evet"
+        - "Bilmiyorum"
+    validations:
+      required: true
+  - type: dropdown
+    id: katki
+    attributes:
+      label: Bunu siz yazmak ister misiniz?
+      options:
+        - "Evet"
+        - "Yardım alırsam evet"
+        - "Hayır"

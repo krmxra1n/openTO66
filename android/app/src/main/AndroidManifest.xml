@@ -1,0 +1,219 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- İnternet: giriş ve araç servisleri. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- Smart Access BLE. Android 12+ (API 31) için yeni Bluetooth izinleri;
+         eski sürümler için konum gerektiren tarama izinleri maxSdk ile sınırlı.
+         neverForLocation: konum çıkarımı için kullanılmadığını beyan eder. -->
+    <uses-permission android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"
+        android:maxSdkVersion="30"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="s"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false"/>
+
+    <!-- Arka plan izleme + yerel bildirimler.
+         Kesin (exact) alarm izni KULLANILMAZ. -->
+    <!-- Android 13+: bildirim izni; yalnızca Ayarlar > Bildirimler butonuyla istenir. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Şarj sırasında canlı takip ön plan servisi (dataSync, Android 14+). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+    <!-- WorkManager yeniden başlatma sonrası periyodik işi geri yükler. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- Ön plan servisi (flutter_foreground_task allowWakeLock). -->
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+
+    <application
+        android:label="openTO66"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <!-- Paylaş menüsü: harita uygulamasından konum alır, ana ekrana iletir. -->
+        <activity
+            android:name=".ShareActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="text/plain"/>
+            </intent-filter>
+        </activity>
+
+        <!-- flutter_web_auth_2 OAuth callback köprüsü.
+             Scheme 'superapp' (giriş dönüşü; API dosyasındaki callbackScheme ile aynı olmalı).
+             NOT: Resmi uygulama da aynı scheme'i kullanıyor olabilir;
+             aynı cihazda kuruluysa callback çakışması cihazda test edilmelidir. -->
+        <activity
+            android:name="com.linusu.flutter_web_auth_2.CallbackActivity"
+            android:exported="true">
+            <intent-filter android:label="flutter_web_auth_2">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="superapp"/>
+            </intent-filter>
+        </activity>
+
+        <!-- Canlı şarj takibi: flutter_foreground_task servisi.
+             UYARI: servis adı değiştirilmemeli. Android 15'te dataSync için
+             24 saatte 6 saat sınırı vardır; dolunca servis durur, 15 dk'lık
+             WorkManager izlemesi sürer. -->
+        <service
+            android:name="com.pravera.flutter_foreground_task.service.ForegroundService"
+            android:foregroundServiceType="dataSync"
+            android:stopWithTask="false"
+            android:exported="false"/>
+
+        <!-- Ön plan servisi bildirim küçük ikonu (beyaz vektör şimşek). -->
+        <meta-data
+            android:name="dev.opento66.service.NOTIFICATION_ICON"
+            android:resource="@drawable/ic_stat_bolt"/>
+
+        <!-- Ana ekran widget'ları.
+             Yalnızca gösterir ve uygulamayı açar; komut yok. Güncelleme
+             uygulamadan gelir (updatePeriodMillis=0). -->
+        <receiver
+            android:name=".OpenTo66SmallWidgetProvider"
+            android:exported="false"
+            android:label="@string/tw_small_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tw_widget_small_info"/>
+        </receiver>
+        <receiver
+            android:name=".OpenTo66MediumWidgetProvider"
+            android:exported="false"
+            android:label="@string/tw_medium_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tw_widget_medium_info"/>
+        </receiver>
+        <receiver
+            android:name=".OpenTo66BatteryWidgetProvider"
+            android:exported="false"
+            android:label="@string/tw_battery_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tw_widget_battery_info"/>
+        </receiver>
+        <receiver
+            android:name=".OpenTo66ChargeWidgetProvider"
+            android:exported="false"
+            android:label="@string/tw_charge_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tw_widget_charge_info"/>
+        </receiver>
+        <receiver
+            android:name=".OpenTo66ClimateWidgetProvider"
+            android:exported="false"
+            android:label="@string/tw_climate_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tw_widget_climate_info"/>
+        </receiver>
+        <receiver
+            android:name=".OpenTo66TiresWidgetProvider"
+            android:exported="false"
+            android:label="@string/tw_tires_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tw_widget_tires_info"/>
+        </receiver>
+        <receiver
+            android:name=".OpenTo66ShortcutsWidgetProvider"
+            android:exported="false"
+            android:label="@string/tw_shortcuts_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tw_widget_shortcuts_info"/>
+        </receiver>
+
+        <!-- home_widget: planlı (soluk gösterim için) yeniden çizim ve yeniden
+             başlatma sonrası geri yükleme. Kesin alarm kullanılmaz. -->
+        <receiver
+            android:name="es.antonborri.home_widget.HomeWidgetScheduledUpdateReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
+
+        <!-- Saatten gelen mesaj kapalı uygulamayı uyandırır (WatchInbox.kt). -->
+        <service
+            android:name=".WatchListenerService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED"/>
+                <data android:scheme="wear" android:host="*"/>
+            </intent-filter>
+        </service>
+
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- Eşli saat var mı: eklenti bu uygulamaları arar ama Pixel Watch'ı bildirmez. -->
+        <package android:name="com.google.android.apps.wear.companion"/>
+        <package android:name="com.google.android.wearable.app"/>
+        <package android:name="com.samsung.android.app.watchmanager"/>
+    </queries>
+</manifest>

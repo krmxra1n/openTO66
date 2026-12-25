@@ -1,0 +1,62 @@
+{
+  "format": "opento66-api",
+  "version": 1,
+  "name": "Örnek araç bulutu",
+  "auth": {
+    "authorizeEndpoint": "https://login.example.com/oauth/authorize",
+    "tokenEndpoint": "https://login.example.com/oauth/token",
+    "clientId": "example-client",
+    "redirectUri": "superapp://example/callback",
+    "callbackScheme": "superapp",
+    "scope": "openid profile email"
+  },
+  "hosts": {
+    "vehicle": "https://vehicle.example.com",
+    "navigation": "https://navigation.example.com:9443",
+    "climate": "climate.example.com",
+    "climatePort": 443,
+    "support": "https://support.example.com"
+  },
+  "headers": {
+    "x-app-build-number": "1"
+  },
+  "paths": {
+    "otaUpdate": "/v1/updates",
+    "vehicleList": "/v1/vehicles",
+    "vehicleInfo": "/v1/vehicle",
+    "configuration": "/v1/settings",
+    "navVehicles": "/v1/navigation/vehicles",
+    "route": "/v1/navigation/route",
+    "driveBase": "/v1/drives",
+    "driveWeekly": "weekly",
+    "driveMonthly": "monthly",
+    "driveAnnual": "annual",
+    "driveJourneys": "trips",
+    "navJourneys": "/v1/navigation/trips",
+    "climateStatus": "/example.Climate/GetStatus",
+    "climateCommand": "/example.Climate/SendCommand",
+    "certificateList": "/v1/keys/certificateList",
+    "certificateGet": "/v1/keys/certificateGet",
+    "certificateCreate": "/v1/keys/certificateCreate",
+    "certificateDelete": "/v1/keys/certificateDelete",
+    "ownerClaim": "/v1/keys/ownerClaim",
+    "phoneRelation": "/v1/keys/phoneRelation",
+    "driveInsights": "insights",
+    "serviceCards": "/v1/service-cards",
+    "supportTickets": "/v1/support/tickets"
+  },
+  "models": {
+    "suv": "MODELX",
+    "sedan": "MODELS"
+  },
+  "route": {
+    "source": "example-app",
+    "ownerField": "ownerId"
+  },
+  "bluetooth": {
+    "namePrefix": "Example Car",
+    "service": "00000000-0000-4000-8000-000000000001",
+    "command": "00000000-0000-4000-8000-000000000002",
+    "status": "00000000-0000-4000-8000-000000000003"
+  }
+}

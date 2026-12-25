@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Widget uzantısı (OpenTo66Widget) ile AYNI App Group: widget verisi ve araç görseli buraya yazılır. -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.dev.opento66.shared</string>
+	</array>
+</dict>
+</plist>

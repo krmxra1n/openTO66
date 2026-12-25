@@ -1,0 +1,159 @@
+name: Apple
+
+# Mac'te derlenir ve uzun sürer: yalnızca elle veya iOS/saat dosyaları değişince
+# çalışır. Bu depo hazır derleme paylaşmaz; IPA yalnızca forklarda, elle
+# başlatılınca çıktı olarak verilir.
+on:
+  workflow_dispatch:
+    inputs:
+      telefonla:
+        description: "Saat + iPhone: kapalı telefon saatten uyanıyor mu? (yaklaşık 10 dk)"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - "ios/**"
+      - ".github/workflows/apple.yml"
+  pull_request:
+    paths:
+      - "ios/**"
+      - ".github/workflows/apple.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apple-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: "3.47.4"
+
+jobs:
+  watch:
+    name: Saat uygulaması
+    runs-on: macos-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ios/OpenTo66Watch
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Araç sürümleri
+        run: xcodebuild -version && swift --version
+
+      - name: Çekirdek testleri (CryptoKit)
+        run: swift test --package-path Core --parallel
+
+      # Burada yalnızca derlenir; testleri aşağıdaki simülatör işi koşturur.
+      - name: Gerçek saat için imzasız derle
+        run: |
+          set +e
+          xcodebuild build-for-testing -project OpenTo66Watch.xcodeproj -scheme OpenTo66Watch \
+            -destination "generic/platform=watchOS" -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO 2>&1 \
+            | tee "$RUNNER_TEMP/watch-build.log" | grep -E "error:|warning:|BUILD"
+          exit "${PIPESTATUS[0]}"
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: saat-derleme-gunlugu
+          path: ${{ runner.temp }}/watch-build.log
+
+  # Uygulama gerçekten açılıyor ve her düğme çalışıyor mu? Derlenmesi bunu
+  # göstermez: sorunsuz derlenen bir sürüm saatte siyah ekranda kalabilir.
+  simulator:
+    name: Saati simülatörde aç
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Aç, bağlan, bütün ekranları gez
+        run: bash ios/OpenTo66Watch/UITests/calistir.sh 11 "$RUNNER_TEMP/ekranlar"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: saat-ekranlari
+          path: ${{ runner.temp }}/ekranlar
+          retention-days: 14
+
+  # Eşli iPhone ve saat simülatörü; uzun sürdüğü için yalnızca elle istenir:
+  # gh workflow run apple.yml -f telefonla=true
+  phone_link:
+    name: Kapalı telefonu saatten uyandır
+    if: inputs.telefonla
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Flutter kur
+        run: |
+          git clone --quiet --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+
+      - run: flutter pub get
+
+      - name: Uygulamayı kapat, saatten klimaya bas
+        run: bash ios/OpenTo66Watch/UITests/telefonla.sh "$RUNNER_TEMP/telefonla"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: telefonla
+          path: ${{ runner.temp }}/telefonla
+          retention-days: 14
+
+  iphone:
+    name: iPhone uygulaması (saat gömülü)
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Flutter kur
+        run: |
+          git clone --quiet --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+
+      - run: flutter pub get
+
+      - name: İmzasız derle
+        run: flutter build ios --release --no-codesign
+
+      - name: Saat uygulaması ve widget'lar gerçekten gömülü mü?
+        run: |
+          app=build/ios/iphoneos/Runner.app
+          watch="$app/Watch/OpenTo66Watch.app"
+          read_key() { /usr/libexec/PlistBuddy -c "Print :$2" "$1/Info.plist"; }
+          test "$(read_key "$watch" WKCompanionAppBundleIdentifier)" = "$(read_key "$app" CFBundleIdentifier)"
+          for part in "$watch" "$app/PlugIns/OpenTo66Widget.appex" "$watch/PlugIns/OpenTo66Face.appex"; do
+            name=$(read_key "$part" CFBundleExecutable)
+            test -x "$part/$name"
+            echo "$(read_key "$part" CFBundleIdentifier): $(lipo -archs "$part/$name")"
+            # İmzalayan araç, kimliği uygulamanınkiyle başlamayan parçayı reddeder.
+            [[ "$(read_key "$part" CFBundleIdentifier)" == "$(read_key "$app" CFBundleIdentifier)".* ]]
+            for key in CFBundleShortVersionString CFBundleVersion; do
+              test "$(read_key "$part" $key)" = "$(read_key "$app" $key)"
+            done
+          done
+
+      # İmzasızdır: cihaza kurulmadan önce kendi Apple hesabınızla imzalanmalıdır.
+      - name: IPA paketle
+        if: github.event_name == 'workflow_dispatch' && github.event.repository.fork
+        run: |
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R build/ios/iphoneos/Runner.app "$RUNNER_TEMP/ipa/Payload/"
+          cd "$RUNNER_TEMP/ipa" && zip -qry openTO66-imzasiz.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && github.event.repository.fork
+        with:
+          name: openTO66-imzasiz-ipa
+          path: ${{ runner.temp }}/ipa/openTO66-imzasiz.ipa
+          retention-days: 14

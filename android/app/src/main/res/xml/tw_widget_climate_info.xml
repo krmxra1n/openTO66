@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- climate: güncelleme uygulamadan gelir (updatePeriodMillis=0). -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/tw_climate_description"
+    android:initialLayout="@layout/tw_widget_climate"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:previewImage="@drawable/tw_ic_snow"
+    android:previewLayout="@layout/tw_preview_climate_layout"
+    android:resizeMode="none"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen"/>

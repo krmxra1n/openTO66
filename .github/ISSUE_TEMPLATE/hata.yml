@@ -1,0 +1,66 @@
+name: Hata bildirimi
+description: Çalışması gereken bir şey çalışmıyor.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Şasi numarası, plaka, konum, oturum bilgisi veya API dosyasından bilgi eklemeyin. Ekran görüntülerinde bunları kapatın.
+  - type: dropdown
+    id: bolum
+    attributes:
+      label: Nerede oluyor?
+      multiple: true
+      options:
+        - Android telefon
+        - iPhone
+        - Apple Watch
+        - Wear OS saat
+        - Ana ekran widget'ı
+        - Derleme veya test
+    validations:
+      required: true
+  - type: textarea
+    id: olan
+    attributes:
+      label: Ne oldu?
+      description: Ekranda hata yazısı varsa aynen yazın.
+    validations:
+      required: true
+  - type: textarea
+    id: adimlar
+    attributes:
+      label: Nasıl tekrarlanır?
+      placeholder: |
+        1. Uygulamayı açtım
+        2. ... düğmesine dokundum
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: beklenen
+    attributes:
+      label: Ne olmasını bekliyordunuz?
+  - type: input
+    id: cihaz
+    attributes:
+      label: Cihaz ve işletim sistemi sürümü
+      placeholder: "Örnek: telefonun modeli, iOS 26"
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Derlediğiniz commit
+      description: "`git rev-parse --short HEAD` komutunun çıktısı"
+    validations:
+      required: true
+  - type: checkboxes
+    id: onay
+    attributes:
+      label: Göndermeden önce
+      options:
+        - label: Aynı hatanın daha önce bildirilmediğine baktım.
+          required: true
+        - label: Kişisel bilgi veya API dosyasından bilgi eklemedim.
+          required: true

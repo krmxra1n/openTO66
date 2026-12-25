@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name="dev.opento66.wear.ui.GalleryActivity"
+            android:exported="true"
+            android:theme="@style/Theme.OpenTo66Wear" />
+    </application>
+</manifest>

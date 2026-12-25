@@ -1,0 +1,5 @@
+# Ekran görüntüsü (golden) testleri için etiket tanımı.
+#   Üret:    flutter test --update-goldens test/ui/screenshot_test.dart
+#   Atla:    flutter test -x screenshot
+tags:
+  screenshot:

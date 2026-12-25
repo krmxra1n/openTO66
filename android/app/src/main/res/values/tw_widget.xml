@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ana ekran widget'ları: açık tema renkleri. -->
+<resources>
+    <color name="tw_bg_top">#F6F8FB</color>
+    <color name="tw_bg_bottom">#E8ECF2</color>
+    <color name="tw_stroke">#14000000</color>
+    <color name="tw_label">#000000</color>
+    <color name="tw_label2">#9E3C3C43</color>
+    <color name="tw_label3">#5C3C3C43</color>
+    <color name="tw_track">#29767680</color>
+    <color name="tw_green">#34C759</color>
+    <color name="tw_orange">#FF9500</color>
+    <color name="tw_red">#FF3B30</color>
+    <color name="tw_blue">#007AFF</color>
+    <color name="tw_fill">#1F767680</color>
+
+    <string name="tw_small_label">openTO66 · Batarya</string>
+    <string name="tw_small_description">Batarya yüzdesi, menzil ve şarj durumu (2×2).</string>
+    <string name="tw_medium_label">openTO66 · Batarya ve menzil</string>
+    <string name="tw_medium_description">Araç görseli, batarya çubuğu, menzil ve şarj durumu (4×2).</string>
+    <string name="tw_battery_label">openTO66 · Batarya halkası</string>
+    <string name="tw_battery_description">Halka içinde batarya yüzdesi ve menzil (2×2).</string>
+    <string name="tw_charge_label">openTO66 · Şarj</string>
+    <string name="tw_charge_description">Şarj gücü, bitiş saati ve batarya durumu (4×2).</string>
+    <string name="tw_climate_label">openTO66 · Klima</string>
+    <string name="tw_climate_description">İç ve dış sıcaklık; dokununca klima sayfası (2×2).</string>
+    <string name="tw_tires_label">openTO66 · Lastikler</string>
+    <string name="tw_tires_description">Dört lastiğin basıncı (2×2).</string>
+    <string name="tw_shortcuts_label">openTO66 · Kısayollar</string>
+    <string name="tw_shortcuts_description">Anahtar, Klima, Şarj ve Rota sayfaları tek dokunuşla (4×1).</string>
+    <string name="tw_key">Anahtar</string>
+    <string name="tw_climate">Klima</string>
+    <string name="tw_charging">Şarj</string>
+    <string name="tw_route">Rota</string>
+    <string name="tw_adjust">Ayarla</string>
+    <string name="tw_open_app">Uygulamayı aç</string>
+    <string name="tw_car_description">Araç görseli</string>
+</resources>

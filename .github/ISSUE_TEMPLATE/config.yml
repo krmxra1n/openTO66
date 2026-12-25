@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Soru veya fikir
+    url: https://github.com/krmxra1n/openTO66/discussions
+    about: Kurulum soruları ve henüz netleşmemiş fikirler için tartışma açın.
+  - name: Güvenlik açığı
+    url: https://github.com/krmxra1n/openTO66/security/advisories/new
+    about: Yalnızca depo yöneticisinin göreceği özel form. Herkese açık konu açmayın.

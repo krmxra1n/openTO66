@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">openTO66 Saat</string>
+    <string name="channel_car">Araç bağlantısı</string>
+    <string name="face_battery">Batarya</string>
+    <string name="face_key">Araç anahtarı</string>
+</resources>

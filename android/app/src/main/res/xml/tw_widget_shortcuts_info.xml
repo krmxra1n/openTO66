@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- shortcuts: güncelleme uygulamadan gelir (updatePeriodMillis=0). -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/tw_shortcuts_description"
+    android:initialLayout="@layout/tw_widget_shortcuts"
+    android:minWidth="250dp"
+    android:minHeight="40dp"
+    android:previewImage="@drawable/tw_ic_key"
+    android:previewLayout="@layout/tw_widget_shortcuts"
+    android:resizeMode="none"
+    android:targetCellWidth="4"
+    android:targetCellHeight="1"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen"/>
