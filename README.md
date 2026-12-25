@@ -21,7 +21,7 @@ Görüntülerdeki bütün veriler uydurmadır.
 - **Araç durumu:** batarya, tahmini menzil, toplam kilometre, lastik basıncı, sıcaklık ve son veri zamanı; aracı haritada bulma
 - **Şarj:** tahmini güç, kalan süre, bitiş saati, oturum geçmişi ve kesinti uyarısı
 - **Klima:** telefondan veya saatten uzaktan açma, kapatma ve sıcaklık ayarı
-- **Dijital anahtar:** Bluetooth ile kilit, bagaj ve çalıştırma. Uygulama açılınca daha önce bağlanılan araca kendiliğinden bağlanır (Ayarlar'dan kapatılabilir). Kurulumdan sonra internetsiz çalışacak şekilde yazıldı, süresi dolmadan kendiliğinden yenilenir
+- **Dijital anahtar:** Bluetooth ile kilit, bagaj ve çalıştırma. Uygulama açılınca daha önce bağlanılan araca kendiliğinden bağlanır (Ayarlar'dan kapatılabilir). Kurulumdan sonra internetsiz çalışır, süresi dolmadan kendiliğinden yenilenir
 - **Akıllı saat:** Apple Watch ve Wear OS uygulaması. Saat kendi anahtarıyla araca doğrudan bağlanır; kurulumdan sonra bunun için telefon veya internet gerekmez. Batarya, klima ve lastikleri gösterir, kadrana kısayol ekler, kapalı telefon uygulamasını uyandırabilir
 - **Sürüşler:** haftalık, aylık ve yıllık sürüş günlüğü; aylık içgörüler, geçen ay ve topluluk karşılaştırması
 - **Servis durumu:** açık iş emirleri, ilerleme ve servis geçmişi
@@ -65,7 +65,7 @@ Dosya, giriş sayfasını ve oturum bilgisinin gideceği sunucuları belirler; y
 | Araca rota gönderme | Otomatik testlerden geçti, **araçta doğrulanmadı** |
 | Telefondan Bluetooth ile kilit açma, kilitleme, bagaj ve çalıştırma | Gerçek iPhone ve araçla çalıştı |
 | Uzun süre park etmiş (uykudaki) araca bağlanma | Bir denemede telefon da saat de bağlanamadı, **nedeni bilinmiyor** |
-| İnternetsiz dijital anahtar | Otomatik testlerden geçti, **araçta doğrulanmadı** |
+| İnternetsiz dijital anahtar | Gerçek araçta çalıştı |
 | Android | Android 7 ve üstü hedeflenir |
 | iOS | iOS 15 ve üstü hedeflenir. Gerçek iPhone'da çalıştı. iOS 15'e kurarken [ek bir adım](docs/IOS.md#ios-15e-kurulum-hatası) gerekebilir |
 
