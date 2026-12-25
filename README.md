@@ -10,17 +10,8 @@ Bu proje araç üreticisiyle bağlantılı değildir; üretici tarafından onayl
 
 Durum: **alfa**. Neyin denendiğini [Durum](#durum) bölümünde görebilirsiniz.
 
-<p>
-  <img src="test/ui/goldens/home_connected_light.png" width="24%" alt="Ana ekran, açık tema">
-  <img src="test/ui/goldens/home_connected_dark.png" width="24%" alt="Ana ekran, koyu tema">
-  <img src="test/ui/goldens/charging_light.png" width="24%" alt="Şarj ekranı">
-  <img src="test/ui/goldens/smart_access_connected_dark.png" width="24%" alt="Dijital anahtar ekranı">
-</p>
-
-<p>
-  <img src="docs/saat-ana.png" width="18%" alt="Saat, ana ekran">
-  <img src="docs/saat-anahtar.png" width="18%" alt="Saat, araç anahtarı">
-  <img src="docs/saat-klima.png" width="18%" alt="Saat, klima">
+<p align="center">
+  <img src="docs/ekranlar.png" width="100%" alt="Telefonda ana ekran, dijital anahtar, klima ve şarj; saatte batarya, araç anahtarı ve klima ekranları">
 </p>
 
 Görüntülerdeki bütün veriler uydurmadır.
@@ -170,7 +161,7 @@ swift test --package-path ios/OpenTo66Watch/Core   # Mac veya Linux
 cd wear && ./gradlew :core:test
 ```
 
-Ekran görüntüsü testleri Windows'ta üretilen görsellerle karşılaştırır. Arayüzü değiştirdiyseniz:
+Ekran görüntüsü testleri Windows'ta üretilen görsellerle karşılaştırır. Arayüzü değiştirdiyseniz (bu sayfanın başındaki görsel de yenilenir):
 
 ```bash
 flutter test --update-goldens test/ui/screenshot_test.dart

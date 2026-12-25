@@ -8,9 +8,14 @@
 //   flutter test test/ui/screenshot_test.dart
 //
 // Çıktılar: test/ui/goldens/<ekran>_<light|dark>.png (390×844 mantıksal, DPR 2;
-// uzun ekranlar için _Case.height ile daha yüksek).
+// uzun ekranlar için _Case.height ile daha yüksek) ve README'nin başındaki görsel:
+// docs/ekranlar.png.
+
+import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -59,6 +64,7 @@ import 'package:opento66/src/watch/watch_providers.dart';
 
 import '../ble/support/fake_ble_transport.dart';
 import '../watch/support/fake_watch_transport.dart';
+import 'support/readme_banner.dart';
 
 // ---------------------------------------------------------------------------
 // Sentetik veri (gerçek VIN/plaka/konum DEĞİL)
@@ -411,12 +417,12 @@ List<Override> _commonOverrides(
   ),
 ];
 
-Future<void> _shoot(
+Future<void> _pumpCase(
   WidgetTester tester,
   _Case c,
-  ThemeMode mode,
-  String suffix,
-) async {
+  ThemeMode mode, {
+  Widget Function(Widget screen)? wrap,
+}) async {
   // 390×844 mantıksal, DPR 2 + iPhone benzeri güvenli alanlar.
   tester.view.devicePixelRatio = 2;
   tester.view.physicalSize = Size(c.width * 2, c.height * 2);
@@ -433,21 +439,21 @@ Future<void> _shoot(
   addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
 
   // 2) Ekranı kur.
-  await tester.pumpWidget(
-    ProviderScope(
-      overrides: [
-        ..._commonOverrides(prefs, charging: c.charging),
-        ...c.overrides,
-      ],
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.light(),
-        darkTheme: AppTheme.dark(),
-        themeMode: mode,
-        home: c.build(),
-      ),
+  final screen = ProviderScope(
+    key: UniqueKey(),
+    overrides: [
+      ..._commonOverrides(prefs, charging: c.charging),
+      ...c.overrides,
+    ],
+    child: MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      themeMode: mode,
+      home: c.build(),
     ),
   );
+  await tester.pumpWidget(wrap?.call(screen) ?? screen);
   for (var i = 0; i < 5; i++) {
     await tester.pump(const Duration(milliseconds: 120));
     await tester.runAsync(
@@ -455,11 +461,97 @@ Future<void> _shoot(
     );
   }
   await tester.pump();
+}
 
+Future<void> _shoot(
+  WidgetTester tester,
+  _Case c,
+  ThemeMode mode,
+  String suffix,
+) async {
+  await _pumpCase(tester, c, mode);
   await expectLater(
     find.byType(MaterialApp),
     matchesGoldenFile('goldens/${c.name}_$suffix.png'),
   );
+}
+
+/// README'nin başındaki görsel. Bütün telefonlar aynı boyda çizilir.
+Future<void> _shootReadme(WidgetTester tester, List<_Case> cases) async {
+  _Case named(String name) => cases.singleWhere((c) => c.name == name);
+
+  Future<BannerShot> phone(String caption, _Case c, {bool dark = false}) async {
+    final key = GlobalKey();
+    await _pumpCase(
+      tester,
+      c,
+      dark ? ThemeMode.dark : ThemeMode.light,
+      wrap: (screen) => RepaintBoundary(key: key, child: screen),
+    );
+    final boundary = tester.renderObject<RenderRepaintBoundary>(
+      find.byKey(key),
+    );
+    final image = await tester.runAsync(() => boundary.toImage(pixelRatio: 2));
+    expect((image!.width, image.height), (780, 1688), reason: caption);
+    return BannerShot(
+      caption,
+      image,
+      clock: c.charging ? '14:47' : '11:48',
+      dark: dark,
+    );
+  }
+
+  Future<BannerShot> watch(String caption, String file) async {
+    final image = await tester.runAsync(() async {
+      final bytes = File('docs/$file.png').readAsBytesSync();
+      final codec = await ui.instantiateImageCodec(bytes);
+      return (await codec.getNextFrame()).image;
+    });
+    return BannerShot(caption, image!);
+  }
+
+  // Testler gölgeyi sert bir leke olarak çizer; burada gerçek hâli istenir.
+  debugDisableShadows = false;
+  try {
+    final banner = ReadmeBanner(
+      phones: [
+        await phone('Ana ekran', named('home_connected')),
+        await phone(
+          'Dijital anahtar',
+          named('smart_access_connected'),
+          dark: true,
+        ),
+        await phone('Klima', named('climate'), dark: true),
+        await phone(
+          'Şarj',
+          _Case(
+            'charging_tab',
+            () => _tabbed(
+              1,
+              const ChargingScreen(),
+              badges: const {'charge': Color(0xFF34C759)},
+            ),
+            charging: true,
+          ),
+        ),
+      ],
+      watches: [
+        await watch('Batarya ve menzil', 'saat-ana'),
+        await watch('Araç anahtarı', 'saat-anahtar'),
+        await watch('Klima', 'saat-klima'),
+      ],
+    );
+    tester.view.physicalSize = ReadmeBanner.size * 2;
+    tester.view.padding = FakeViewPadding.zero;
+    tester.view.viewPadding = FakeViewPadding.zero;
+    await tester.pumpWidget(banner);
+    await expectLater(
+      find.byType(ReadmeBanner),
+      matchesGoldenFile('../../docs/ekranlar.png'),
+    );
+  } finally {
+    debugDisableShadows = true;
+  }
 }
 
 void main() {
@@ -616,4 +708,10 @@ void main() {
       );
     }
   }
+
+  testWidgets(
+    'README görseli',
+    (tester) => _shootReadme(tester, cases),
+    tags: ['screenshot'],
+  );
 }
